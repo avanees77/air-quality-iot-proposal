@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design Proposal: Low-Cost IoT Air Quality Sensor for Classrooms</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.5; margin: 40px; max-width: 900px; }
+    h1 { margin-bottom: 0; }
+    .subtitle { color: #444; margin-top: 6px; }
+    h2 { margin-top: 28px; }
+    ul { margin-top: 8px; }
+    .box { border: 1px solid #ddd; padding: 16px; border-radius: 10px; background: #fafafa; }
+    .small { color: #555; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+
+  <h1>Low-Cost IoT Air Quality Sensor for Classrooms</h1>
+  <p class="subtitle">Design Proposal (ECE Problem-Solving Effort)</p>
+
+  <div class="box">
+    <h2>1) Need / Problem Statement</h2>
+    <p>
+      Many classrooms experience poor ventilation during long lectures and high occupancy.
+      When ventilation is insufficient, indoor air becomes stale and CO₂ levels can rise, which may reduce comfort and alertness.
+      Most classrooms do not provide real-time air quality monitoring, so students and staff have no simple way to know when ventilation is needed.
+    </p>
+  </div>
+
+  <h2>2) Objective (Why?)</h2>
+  <p>
+    Develop a low-cost IoT air quality sensor system for classrooms that measures key environmental indicators
+    and provides easy-to-understand status feedback. The system will also upload data to a dashboard to help
+    facilities staff identify ventilation issues and prioritize improvements.
+  </p>
+
+  <h2>3) Background (Who? Where?)</h2>
+  <ul>
+    <li><b>Who benefits:</b> Students, professors, and facilities staff.</li>
+    <li><b>Where used:</b> Classrooms, lecture halls, labs, and study rooms.</li>
+    <li><b>Current gap:</b> Commercial monitoring solutions are often too expensive for large-scale deployment,
+      and many schools lack room-level air quality visibility.</li>
+  </ul>
+
+  <h2>4) Methodology (How? When?)</h2>
+  <p><b>System Design:</b></p>
+  <ul>
+    <li><b>Microcontroller:</b> ESP32 (built-in Wi-Fi)</li>
+    <li><b>Sensors:</b> CO₂ (NDIR preferred), VOC, PM2.5 (optional), temperature, humidity</li>
+    <li><b>User Output:</b> LED status indicator (Green/Yellow/Red) + optional OLED display</li>
+    <li><b>Data Upload:</b> MQTT/HTTP to a cloud endpoint (e.g., Firebase/ThingSpeak/Google Sheets)</li>
+    <li><b>Dashboard:</b> Web page showing current status and trend graphs per room</li>
+  </ul>
+
+  <p><b>Timeline (example 4-week plan):</b></p>
+  <ul>
+    <li><b>Week 1:</b> Select sensors, assemble prototype, validate raw readings</li>
+    <li><b>Week 2:</b> Implement Wi-Fi connectivity + periodic data upload</li>
+    <li><b>Week 3:</b> Build dashboard + thresholds + alert logic</li>
+    <li><b>Week 4:</b> Enclosure + pilot test in a classroom + final refinements</li>
+  </ul>
+
+  <h2>5) Expected Results (What?)</h2>
+  <ul>
+    <li>Real-time readings every 30–60 seconds</li>
+    <li>Status output:
+      <ul>
+        <li><b>Green:</b> Good air quality</li>
+        <li><b>Yellow:</b> Moderate air quality</li>
+        <li><b>Red:</b> Ventilation needed</li>
+      </ul>
+    </li>
+    <li>Dashboard showing per-room status, daily trends, and ventilation alerts</li>
+  </ul>
+
+  <p><b>Success Metrics:</b></p>
+  <ul>
+    <li>CO₂ trends correlate with occupancy (rises during class, falls after ventilation)</li>
+    <li>Device connectivity uptime greater than 95%</li>
+    <li>Alerts trigger correctly at defined thresholds</li>
+  </ul>
+
+  <h2>6) Cost Estimate (How much?)</h2>
+  <p class="small">
+    Costs vary by sensor choices. The goal is a low-cost classroom-deployable unit.
+  </p>
+  <ul>
+    <li>ESP32 microcontroller: $6–$12</li>
+    <li>CO₂ sensor (NDIR preferred): $25–$45</li>
+    <li>VOC sensor: $5–$10</li>
+    <li>PM2.5 sensor (optional): $12–$25</li>
+    <li>Temp/humidity sensor: $2–$5</li>
+    <li>OLED display (optional): $4–$8</li>
+    <li>LEDs + wiring: $2–$5</li>
+    <li>Enclosure: $5–$12</li>
+    <li>Power supply/USB: $5–$10</li>
+  </ul>
+  <p><b>Total estimate:</b> Basic version: ~$45–$75 | Expanded version: ~$70–$120</p>
+
+</body>
+</html>
